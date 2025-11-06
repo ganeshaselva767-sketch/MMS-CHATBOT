@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Mira Model School Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Logos positioned absolutely in the top-right corner -->
+    <div class="logo-corner-container">
+      <!-- Mira Model School 50 Years Logo (Existing - No change requested) -->
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4XGiixSwkte6cGb0Oi1YkCta0P96d8VDTDA&s" alt="Mira Model School 50 Years Logo" class="logo" id="logo-1">
+      <!-- Mira Model School Crest (Existing - No change requested) -->
+      <img src="https://delhischoolsdirectory.com/assets/upload/profileimg/PRFIMGUSR17601667984408.png" alt="Mira Model School Crest" class="logo" id="logo-2">
+    </div>
+
+    <header>
+      <h1>Mira Model School Assistant</h1>
+      <p>Your instant connection to all school information. Ask a question or use the quick links.</p>
+      <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+      </button>
+    </header>
+
+    <div class="main-container">
+      
+      <div class="left-column">
+        
+        <div id="slideshow">
+          <!-- UPDATED IMAGES using the links you provided -->
+          <img src="https://i.ytimg.com/vi/CgHoB4PuHuo/maxresdefault.jpg" class="active" alt="School Banner and Students" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWZdv1QOlNl7RUR2NJZfhFpn29s1sUl_lxQt8sL2HNHNA3ZXSk6uw2RooZ_srOAstXBdM&usqp=CAU" alt="School Main Building View" />
+          <img src="https://images.uniapply.com/uploads/college/image/500/2190/2_211103_172933.jpg" alt="Students in Classroom" />
+          <img src="https://d3bat55ebwjhsf.cloudfront.net/schools/cover/2472/user_formassist-2472/2024-08-31.jpg" alt="School Nursery Campus" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG-QCiTkpMax4vNAMRj2vXytOfvTDa2Ak26w&s" alt="Students Playing Chess" />
+          <img src="https://static.wixstatic.com/media/6f9bc8_c45c4e5e1b924f0c9c66891844d7f44a~mv2.jpg/v1/fill/w_640,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/6f9bc8_c45c4e5e1b924f0c9c66891844d7f44a~mv2.jpg" alt="Principal Image" />
+        </div>
+
+        <section id="quick-access">
+          <h2><i class="fas fa-bolt"></i> Quick Access Topics</h2>
+          <div class="button-grid">
+            <!-- Existing 16 Buttons -->
+            <button onclick="askTopic('About Us & History')">📜 About Us & History</button>
+            <button onclick="askTopic('Principal\'s Message')">👨‍🏫 Principal's Message</button>
+            <button onclick="askTopic('Admission Process & Eligibility')">📝 Admission Process & Eligibility</button>
+            <button onclick="askTopic('Fee Structure')">💰 Fee Structure</button>
+            <button onclick="askTopic('School Facilities & Infrastructure')">🏫 School Facilities & Infrastructure</button>
+            <button onclick="askTopic('Academic Subjects & Board')">📚 Academic Subjects & Board</button>
+            <button onclick="askTopic('Events and Clubs')">🎉 Events and Clubs</button>
+            <button onclick="askTopic('School Timings')">⏱️ School Timings</button>
+            <button onclick="askTopic('Transport Facility')">🚌 Transport Facility</button>
+            <button onclick="askTopic('Safety & Security')">🚨 Safety & Security</button>
+            <button onclick="askTopic('Contact Us & Location')">📞 Contact Us & Location</button>
+            <button onclick="askTopic('Green Campus Initiatives')">🌿 Green Campus Initiatives</button>
+            
+            <button onclick="askTopic('University Placements')">🎓 University Placements</button>
+            <button onclick="askTopic('Student-Teacher Ratio')">🧑‍🤝‍🧑 Student-Teacher Ratio</button>
+            <button onclick="askTopic('Alumni Network')">🌐 Alumni Network</button>
+            <button onclick="askTopic('Affiliation')">🎖️ CBSE Affiliation</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <main id="chatbox"></main>
+        
+        <!-- Suggested Queries Bar -->
+        <div id="suggested-queries">
+            <!-- Chips will be dynamically added here by script.js -->
+        </div>
+
+        <div id="controls">
+          <input type="text" id="userInput" placeholder="Type your message here, e.g., 'What are the fees?'" />
+          <button onclick="sendMessage()" title="Send Message (Press Enter)">➡️</button>
+          <button onclick="startVoice()" title="Speak your message">🎤</button>
+          <button onclick="clearChat()" title="Clear Chat History" id="clearBtn">🗑️</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

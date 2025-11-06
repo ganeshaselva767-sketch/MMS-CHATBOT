@@ -1,0 +1,634 @@
+/* --- CSS Variables for Theming --- */
+:root {
+  --primary-color: #007aff; /* Mira Model Blue */
+  --secondary-color: #4cd964; /* Accent Green */
+  --text-color: #333;
+  --bg-color: #f7f9fc;
+  --container-bg: #ffffff;
+  --chat-bg: #f9f9f9;
+  --bot-msg-bg: #e5e5ea;
+  --user-msg-bg: var(--primary-color);
+  --user-msg-text: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* --- Dark Theme Variables --- */
+body.dark-mode {
+  --primary-color: #0a84ff; 
+  --secondary-color: #30d158;
+  --text-color: #e5e5ea;
+  --bg-color: #1c1c1e;
+  --container-bg: #2c2c2e;
+  --chat-bg: #1c1c1e;
+  --bot-msg-bg: #3a3a3c;
+  --user-msg-bg: var(--primary-color);
+  --user-msg-text: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* --- General & Background --- */
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  background-size: 600% 600%; 
+  animation: animatedBodyBg 15s ease infinite; 
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color);
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: background-color 0.5s, color 0.5s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes animatedBodyBg {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 0% 100%; }
+  75% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+#app {
+  width: 100%;
+  max-width: 1400px; /* INCREASED WIDTH */
+  height: calc(100vh - 40px);
+  margin: 0 auto;
+  background: var(--container-bg);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px var(--shadow-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* --- Logo Container Styles (Top-Right Position) --- */
+.logo-corner-container {
+  position: absolute;
+  top: 15px; 
+  right: 15px; 
+  height: 60px; 
+  width: 60px; 
+  z-index: 20; 
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--primary-color); 
+}
+
+.logo-corner-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  box-sizing: border-box;
+  transition: opacity 1.5s ease-in-out;
+  opacity: 0;
+}
+
+/* Animation for logo fade */
+#logo-1 {
+  animation: logoFade 10s ease-in-out infinite;
+}
+#logo-2 {
+  animation: logoFade 10s ease-in-out infinite;
+  animation-delay: 5s; /* Stagger the animation */
+}
+
+@keyframes logoFade {
+  0% { opacity: 0; }
+  25% { opacity: 1; } 
+  50% { opacity: 1; } 
+  75% { opacity: 0; } 
+  100% { opacity: 0; }
+}
+
+/* --- Header & Theme Toggle --- */
+header {
+  background: var(--primary-color);
+  color: #ffffff;
+  padding: 20px 30px; 
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem; 
+  font-weight: 700;
+}
+header p {
+  margin-top: 5px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+#theme-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 90px; 
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25; 
+}
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Main Layout --- */
+.main-container {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+/* Left Column (Quick Access & Slideshow) */
+.left-column {
+  width: 400px; /* INCREASED WIDTH */
+  flex-shrink: 0;
+  background: var(--chat-bg);
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid var(--shadow-color);
+}
+
+/* Slideshow */
+#slideshow {
+  height: 150px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#slideshow img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+#slideshow img.active {
+  opacity: 1;
+}
+
+/* Quick Access */
+#quick-access h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Button Grid: Now 2 columns on desktop */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px;
+}
+
+.button-grid button {
+  background: var(--container-bg);
+  color: var(--text-color);
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.1s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Ensure text is aligned nicely in the grid cell */
+  justify-content: flex-start;
+}
+
+.button-grid button:hover {
+  background: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Right Column (Chatbox) */
+.right-column {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#chatbox {
+  flex-grow: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: var(--chat-bg);
+  scroll-behavior: smooth;
+}
+
+/* --- Suggested Queries Section --- */
+#suggested-queries {
+    padding: 10px 15px 5px;
+    background: var(--container-bg);
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.suggestion-chip {
+    background: var(--bot-msg-bg);
+    color: var(--text-color);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    border: 1px solid #ccc;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap; /* Keep chips in a single line */
+}
+
+.suggestion-chip:hover {
+    background: var(--primary-color);
+    color: var(--user-msg-text);
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+body.dark-mode .suggestion-chip {
+    background: #4a4a4c;
+    border-color: #666;
+}
+body.dark-mode .suggestion-chip:hover {
+    background: var(--primary-color);
+}
+
+
+/* Chat Messages */
+.message-container {
+  display: flex;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.message-container.user {
+  justify-content: flex-end;
+}
+
+.message-container.bot {
+  justify-content: flex-start;
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.message.bot {
+  background-color: var(--bot-msg-bg);
+  color: var(--text-color);
+  border-top-left-radius: 4px;
+}
+
+.message.user {
+  background-color: var(--user-msg-bg);
+  color: var(--user-msg-text);
+  border-top-right-radius: 4px;
+}
+
+/* Timestamp */
+.timestamp {
+    font-size: 0.7rem;
+    position: absolute;
+    bottom: -12px;
+    opacity: 0.6;
+    white-space: nowrap;
+}
+.message-container.user .timestamp {
+    right: 0;
+}
+.message-container.bot .timestamp {
+    left: 0;
+}
+
+
+/* Typing Indicator */
+.typing-indicator span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: typing-bounce 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Suggestion Button (inside chat) */
+.suggestion-btn {
+  background: #f0f0f0;
+  color: var(--text-color);
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.2s, transform 0.1s;
+}
+.suggestion-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+body.dark-mode .suggestion-btn {
+    background: #444;
+    color: #fff;
+    border-color: #666;
+}
+body.dark-mode .suggestion-btn:hover {
+    background: #555;
+}
+
+
+/* Feedback Buttons */
+.feedback-container {
+    position: absolute;
+    bottom: -16px;
+    right: 0;
+    display: flex;
+    gap: 5px;
+}
+.message-container.bot .feedback-container {
+    left: 0;
+}
+.message-container.user .feedback-container {
+    right: 0;
+}
+
+.feedback-btn {
+  background: var(--container-bg);
+  color: var(--text-color);
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.feedback-btn:hover {
+  background: #f4f4f4;
+  transform: scale(1.1);
+}
+.feedback-btn.active {
+  background: var(--secondary-color);
+  color: #fff;
+  border-color: var(--secondary-color);
+}
+.feedback-btn.dislike.active {
+  background: #ff5555;
+  border-color: #ff5555;
+}
+.confirmation {
+    color: var(--text-color) !important;
+}
+
+
+/* --- Controls --- */
+#controls {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  background: var(--container-bg);
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+#controls input {
+  flex-grow: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  background: var(--container-bg);
+  color: var(--text-color);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+#controls button {
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-color);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#controls button:hover {
+  background: #0066cc;
+}
+#controls button:active {
+  transform: scale(0.98);
+}
+#clearBtn {
+    background: #ff3b30;
+}
+#clearBtn:hover {
+    background: #cc2d25;
+}
+#controls button[title="Speak your message"] {
+    background: var(--secondary-color);
+}
+#controls button[title="Speak your message"]:hover {
+    background: #3cb853;
+}
+
+
+/* --- Responsive Adjustments (Mobile First) --- */
+@media (max-width: 900px) {
+  #app {
+    height: 100vh;
+    border-radius: 0;
+  }
+  body {
+    padding: 0;
+  }
+  .main-container {
+    flex-direction: column;
+  }
+  .left-column {
+    width: 100%;
+    max-height: 250px;
+    border-right: none;
+    border-bottom: 1px solid var(--shadow-color);
+    padding: 15px;
+  }
+  #quick-access h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .button-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile too */
+    gap: 8px;
+  }
+  .button-grid button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  #chatbox {
+    padding: 10px;
+  }
+  header {
+    padding: 15px 20px;
+  }
+  header h1 {
+    font-size: 1.3rem;
+  }
+  /* Move controls to handle smaller screens */
+  #controls {
+    padding: 10px;
+  }
+  #controls input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  #controls button {
+    padding: 0 12px;
+    font-size: 1rem;
+  }
+  /* Adjust logo size and position for mobile */
+  .logo-corner-container {
+    top: 10px;
+    right: 10px;
+    height: 45px;
+    width: 45px;
+  }
+  #theme-toggle {
+    right: 65px;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  #suggested-queries {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+      border-top: none;
+      /* Hide scrollbar for aesthetics */
+      scrollbar-width: none; /* Firefox */
+  }
+  #suggested-queries::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+  }
+  
+} 
+  .button-grid button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  #chatbox {
+    padding: 10px;
+  }
+  header {
+    padding: 15px 20px;
+  }
+  header h1 {
+    font-size: 1.3rem;
+  }
+  /* Move controls to handle smaller screens */
+  #controls {
+    padding: 10px;
+  }
+  #controls input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  #controls button {
+    padding: 0 12px;
+    font-size: 1rem;
+  }
+  /* Adjust logo size and position for mobile */
+  .logo-corner-container {
+    top: 10px;
+    right: 10px;
+    height: 45px;
+    width: 45px;
+  }
+  #theme-toggle {
+    right: 65px;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  #suggested-queries {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+      border-top: none;
+      /* Hide scrollbar for aesthetics */
+      scrollbar-width: none; /* Firefox */
+  }
+  #suggested-queries::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+  }
+  
